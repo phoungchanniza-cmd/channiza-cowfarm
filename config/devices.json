@@ -4,7 +4,7 @@
       "dev_eui": "70B3D57ED0051A01",
       "cow_id": "COW-001",
       "cow_name": "Cow 1",
-      "breed": "Thai Friesian",
+      "breed": "Holstein Friesian",
       "home_shelter_id": 2,
       "key": "77756197018612e70f688c94e12b7f82"
     },
@@ -36,7 +36,7 @@
       "dev_eui": "70B3D57ED0051A05",
       "cow_id": "COW-005",
       "cow_name": "Cow 5",
-      "breed": "Thai Friesian",
+      "breed": "Holstein Friesian",
       "home_shelter_id": 3,
       "key": "29c4ed57c9d1eec8ec08071e24fad38f"
     },
@@ -68,7 +68,7 @@
       "dev_eui": "70B3D57ED0051A09",
       "cow_id": "COW-009",
       "cow_name": "Cow 9",
-      "breed": "Thai Friesian",
+      "breed": "Holstein Friesian",
       "home_shelter_id": 1,
       "key": "ed76c897d5f3583b5ccb86f0163dcf40"
     },
@@ -100,7 +100,7 @@
       "dev_eui": "70B3D57ED0051A0D",
       "cow_id": "COW-013",
       "cow_name": "Cow 13",
-      "breed": "Thai Friesian",
+      "breed": "Holstein Friesian",
       "home_shelter_id": 2,
       "key": "3ea3610e8efec4e8a71fb24b69995a70"
     },
@@ -132,7 +132,7 @@
       "dev_eui": "70B3D57ED0051A11",
       "cow_id": "COW-017",
       "cow_name": "Cow 17",
-      "breed": "Thai Friesian",
+      "breed": "Holstein Friesian",
       "home_shelter_id": 3,
       "key": "4b3f4424ceda75bd96407ca234b9ec9d"
     },
@@ -164,7 +164,7 @@
       "dev_eui": "70B3D57ED0051A15",
       "cow_id": "COW-021",
       "cow_name": "Cow 21",
-      "breed": "Thai Friesian",
+      "breed": "Holstein Friesian",
       "home_shelter_id": 1,
       "key": "37f7025f64c0c4f8ec1bb75ec483563c"
     },
@@ -196,7 +196,7 @@
       "dev_eui": "70B3D57ED0051A19",
       "cow_id": "COW-025",
       "cow_name": "Cow 25",
-      "breed": "Thai Friesian",
+      "breed": "Holstein Friesian",
       "home_shelter_id": 2,
       "key": "1c43c56883d0fc2505f8fa29edcc8a84"
     },
@@ -228,7 +228,7 @@
       "dev_eui": "70B3D57ED0051A1D",
       "cow_id": "COW-029",
       "cow_name": "Cow 29",
-      "breed": "Thai Friesian",
+      "breed": "Holstein Friesian",
       "home_shelter_id": 3,
       "key": "b93d1533941d31d4bca3f07e26cc56f0"
     },

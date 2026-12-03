@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { openGatewayDb } = require('../gateway/db');
 const { Pipeline } = require('../gateway/pipeline');
 const { deviceByEui, farm } = require('../shared/config');
-const { collar, shelterNode, T0, collarFrameB64, shelterFrameB64 } = require('./helpers');
+const { collar, shelterNode, T0, LAT, LON, collarFrameB64, shelterFrameB64 } = require('./helpers');
 
 const newPipeline = () => new Pipeline({ db: openGatewayDb(':memory:'), deviceByEui, farm });
 
@@ -19,7 +19,7 @@ test('valid collar frame becomes the cloud JSON format', () => {
   assert.equal(msg.seq, 5521);
   assert.equal(msg.measured_at, '2026-12-03T08:00:00Z');
   assert.equal(msg.gateway_rx_at, '2026-12-03T08:00:02.314Z');
-  assert.deepEqual(msg.location, { source: 'gnss', lat: 14.0234561, lon: 100.6123987, hdop: 1.2, shelter_id: null });
+  assert.deepEqual(msg.location, { source: 'gnss', lat: LAT, lon: LON, hdop: 1.2, shelter_id: null });
   assert.deepEqual(msg.activity, { walk_min: 3, lie_min: 0, motion_index: 142 });
   assert.equal(msg.battery_mv, 3810);
   assert.equal(msg.flags.outside_fence, false);
@@ -78,16 +78,16 @@ test('GPS jump faster than 5 m/s is rejected; normal movement is accepted', () =
   const t = T0 / 1000;
   assert.equal(p.process(collar.dev_eui, collarFrameB64(1, { measuredAt: t }), T0).quality, 'ok');
   // +0.001° lat ≈ 110 m in 5 min = 0.37 m/s -> fine
-  assert.equal(p.process(collar.dev_eui, collarFrameB64(2, { measuredAt: t + 300, lat: 14.0244561 }), T0).quality, 'ok');
-  // +0.01° lat ≈ 1.1 km in 60 s = 18 m/s -> GPS error
-  const jump = p.process(collar.dev_eui, collarFrameB64(3, { measuredAt: t + 360, lat: 14.0344561 }), T0);
+  assert.equal(p.process(collar.dev_eui, collarFrameB64(2, { measuredAt: t + 300, lat: LAT + 0.001 }), T0).quality, 'ok');
+  // another +0.01° lat ≈ 1.1 km in 60 s = 18 m/s -> GPS error
+  const jump = p.process(collar.dev_eui, collarFrameB64(3, { measuredAt: t + 360, lat: LAT + 0.011 }), T0);
   assert.equal(jump.quality, 'rejected');
   assert.match(jump.reject_reason, /gps_jump/);
   // the next good fix is compared with the last ACCEPTED fix and passes
-  assert.equal(p.process(collar.dev_eui, collarFrameB64(4, { measuredAt: t + 420, lat: 14.0245 }), T0).quality, 'ok');
+  assert.equal(p.process(collar.dev_eui, collarFrameB64(4, { measuredAt: t + 420, lat: LAT + 0.00105 }), T0).quality, 'ok');
 });
 
 test('fix outside the fence gets flags.outside_fence = true', () => {
-  const msg = newPipeline().process(collar.dev_eui, collarFrameB64(1, { lon: 100.6152 }), T0); // ~300 m east
+  const msg = newPipeline().process(collar.dev_eui, collarFrameB64(1, { lon: LON + 0.0028 }), T0); // ~300 m east
   assert.equal(msg.flags.outside_fence, true);
 });

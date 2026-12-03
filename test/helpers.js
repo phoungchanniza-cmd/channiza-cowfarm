@@ -6,9 +6,13 @@ const collar = devices.collars[16]; // COW-017
 const shelterNode = devices.shelter_nodes[0]; // shelter 1
 const T0 = Date.parse('2026-12-03T08:00:00Z');
 
+// A point ~6 m from the farm centre (inside the fence), wherever the farm is configured.
+const LAT = +(farm.center.lat + 0.0000561).toFixed(7);
+const LON = +(farm.center.lon - 0.0000013).toFixed(7);
+
 function collarPayload(over = {}) {
   return {
-    measuredAt: Math.floor(T0 / 1000), lat: 14.0234561, lon: 100.6123987, shelterId: 0, hdop: 1.2,
+    measuredAt: Math.floor(T0 / 1000), lat: LAT, lon: LON, shelterId: 0, hdop: 1.2,
     walkMin: 3, lieMin: 0, motionIndex: 142, batteryMv: 3810,
     flags: { fixOk: true, outsideFence: false, fastMode: false, buffered: false, lowBattery: false },
     ...over,
@@ -26,4 +30,4 @@ function shelterFrameB64(fcnt, over = {}) {
   return codec.buildFrame({ devEui: shelterNode.dev_eui, fcnt, fport: codec.FPORT.SHELTER, payload }, shelterNode.key).toString('base64');
 }
 
-module.exports = { collar, shelterNode, T0, farm, collarPayload, collarFrameB64, shelterFrameB64 };
+module.exports = { collar, shelterNode, T0, farm, LAT, LON, collarPayload, collarFrameB64, shelterFrameB64 };

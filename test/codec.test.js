@@ -24,8 +24,8 @@ test('collar payload is exactly 18 bytes and round-trips', () => {
 test('collar payload byte layout matches the specification', () => {
   const buf = codec.encodeCollarPayload(collarPayload());
   assert.equal(buf.readUInt32BE(0), collarPayload().measuredAt); // bytes 0-3
-  assert.equal(buf.readInt32BE(4), 140234561); // latitude x 10^7
-  assert.equal(buf.readInt32BE(8), 1006123987); // longitude x 10^7
+  assert.equal(buf.readInt32BE(4), Math.round(collarPayload().lat * 1e7)); // latitude x 10^7
+  assert.equal(buf.readInt32BE(8), Math.round(collarPayload().lon * 1e7)); // longitude x 10^7
   assert.equal(buf[13], 12); // HDOP x 10
   assert.equal(buf[14], 3); // 3 min walking, 0 lying
   assert.equal(buf[16], 131); // (3810 - 2500) / 10
