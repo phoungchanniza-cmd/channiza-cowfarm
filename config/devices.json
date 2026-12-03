@@ -1,0 +1,261 @@
+{
+  "collars": [
+    {
+      "dev_eui": "70B3D57ED0051A01",
+      "cow_id": "COW-001",
+      "cow_name": "Cow 1",
+      "breed": "Thai Friesian",
+      "home_shelter_id": 2,
+      "key": "77756197018612e70f688c94e12b7f82"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A02",
+      "cow_id": "COW-002",
+      "cow_name": "Cow 2",
+      "breed": "Brahman cross",
+      "home_shelter_id": 3,
+      "key": "bd23749a1cac333b12447bf4914e709b"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A03",
+      "cow_id": "COW-003",
+      "cow_name": "Cow 3",
+      "breed": "Jersey cross",
+      "home_shelter_id": 1,
+      "key": "8d2bb61890d08d2bc27d1028e8c63678"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A04",
+      "cow_id": "COW-004",
+      "cow_name": "Cow 4",
+      "breed": "Holstein Friesian",
+      "home_shelter_id": 2,
+      "key": "29e3f9de578639e544d64b619598d9ad"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A05",
+      "cow_id": "COW-005",
+      "cow_name": "Cow 5",
+      "breed": "Thai Friesian",
+      "home_shelter_id": 3,
+      "key": "29c4ed57c9d1eec8ec08071e24fad38f"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A06",
+      "cow_id": "COW-006",
+      "cow_name": "Cow 6",
+      "breed": "Brahman cross",
+      "home_shelter_id": 1,
+      "key": "6fd6029b0dfa4292d4997c1ab687e0cb"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A07",
+      "cow_id": "COW-007",
+      "cow_name": "Cow 7",
+      "breed": "Jersey cross",
+      "home_shelter_id": 2,
+      "key": "11ce5ef0e0f12195dc704971da05ee7b"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A08",
+      "cow_id": "COW-008",
+      "cow_name": "Cow 8",
+      "breed": "Holstein Friesian",
+      "home_shelter_id": 3,
+      "key": "9536580911bf7b9062bd0203f4d48884"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A09",
+      "cow_id": "COW-009",
+      "cow_name": "Cow 9",
+      "breed": "Thai Friesian",
+      "home_shelter_id": 1,
+      "key": "ed76c897d5f3583b5ccb86f0163dcf40"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A0A",
+      "cow_id": "COW-010",
+      "cow_name": "Cow 10",
+      "breed": "Brahman cross",
+      "home_shelter_id": 2,
+      "key": "740568381599de38031a9b32ad67f936"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A0B",
+      "cow_id": "COW-011",
+      "cow_name": "Cow 11",
+      "breed": "Jersey cross",
+      "home_shelter_id": 3,
+      "key": "9a757103a0f9d472f7b0b9b740253371"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A0C",
+      "cow_id": "COW-012",
+      "cow_name": "Cow 12",
+      "breed": "Holstein Friesian",
+      "home_shelter_id": 1,
+      "key": "f9312a1ee1aef84960069148df8b5878"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A0D",
+      "cow_id": "COW-013",
+      "cow_name": "Cow 13",
+      "breed": "Thai Friesian",
+      "home_shelter_id": 2,
+      "key": "3ea3610e8efec4e8a71fb24b69995a70"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A0E",
+      "cow_id": "COW-014",
+      "cow_name": "Cow 14",
+      "breed": "Brahman cross",
+      "home_shelter_id": 3,
+      "key": "068117b562018f6720356f652bdabc4a"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A0F",
+      "cow_id": "COW-015",
+      "cow_name": "Cow 15",
+      "breed": "Jersey cross",
+      "home_shelter_id": 1,
+      "key": "408c25c941b89ce302aae9268c73b768"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A10",
+      "cow_id": "COW-016",
+      "cow_name": "Cow 16",
+      "breed": "Holstein Friesian",
+      "home_shelter_id": 2,
+      "key": "de76c503fa693cd1800adf309ae796a5"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A11",
+      "cow_id": "COW-017",
+      "cow_name": "Cow 17",
+      "breed": "Thai Friesian",
+      "home_shelter_id": 3,
+      "key": "4b3f4424ceda75bd96407ca234b9ec9d"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A12",
+      "cow_id": "COW-018",
+      "cow_name": "Cow 18",
+      "breed": "Brahman cross",
+      "home_shelter_id": 1,
+      "key": "6bdd9ef39e6084049298ca6eb1d7041f"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A13",
+      "cow_id": "COW-019",
+      "cow_name": "Cow 19",
+      "breed": "Jersey cross",
+      "home_shelter_id": 2,
+      "key": "07a214a06bc6c0c5e01eed20d346ab1d"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A14",
+      "cow_id": "COW-020",
+      "cow_name": "Cow 20",
+      "breed": "Holstein Friesian",
+      "home_shelter_id": 3,
+      "key": "922da7f05ad652c89e3594dadf06c685"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A15",
+      "cow_id": "COW-021",
+      "cow_name": "Cow 21",
+      "breed": "Thai Friesian",
+      "home_shelter_id": 1,
+      "key": "37f7025f64c0c4f8ec1bb75ec483563c"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A16",
+      "cow_id": "COW-022",
+      "cow_name": "Cow 22",
+      "breed": "Brahman cross",
+      "home_shelter_id": 2,
+      "key": "8fb0ee0f95466e365855fc63bc1b6af9"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A17",
+      "cow_id": "COW-023",
+      "cow_name": "Cow 23",
+      "breed": "Jersey cross",
+      "home_shelter_id": 3,
+      "key": "8e12380bca91d64d84848b40f370b444"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A18",
+      "cow_id": "COW-024",
+      "cow_name": "Cow 24",
+      "breed": "Holstein Friesian",
+      "home_shelter_id": 1,
+      "key": "34fde0b4ebc55d872d1b5f78734f3af6"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A19",
+      "cow_id": "COW-025",
+      "cow_name": "Cow 25",
+      "breed": "Thai Friesian",
+      "home_shelter_id": 2,
+      "key": "1c43c56883d0fc2505f8fa29edcc8a84"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A1A",
+      "cow_id": "COW-026",
+      "cow_name": "Cow 26",
+      "breed": "Brahman cross",
+      "home_shelter_id": 3,
+      "key": "d4fdfa7e9460d898ba54597c7d6576ba"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A1B",
+      "cow_id": "COW-027",
+      "cow_name": "Cow 27",
+      "breed": "Jersey cross",
+      "home_shelter_id": 1,
+      "key": "922c3e1b66cfe0e9867c2ff6f0eb11d6"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A1C",
+      "cow_id": "COW-028",
+      "cow_name": "Cow 28",
+      "breed": "Holstein Friesian",
+      "home_shelter_id": 2,
+      "key": "e08e43fdcb486b91236555f2677661bd"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A1D",
+      "cow_id": "COW-029",
+      "cow_name": "Cow 29",
+      "breed": "Thai Friesian",
+      "home_shelter_id": 3,
+      "key": "b93d1533941d31d4bca3f07e26cc56f0"
+    },
+    {
+      "dev_eui": "70B3D57ED0051A1E",
+      "cow_id": "COW-030",
+      "cow_name": "Cow 30",
+      "breed": "Brahman cross",
+      "home_shelter_id": 1,
+      "key": "1e8e97b189af517c769a7d5a4a199388"
+    }
+  ],
+  "shelter_nodes": [
+    {
+      "dev_eui": "70B3D57ED0052B01",
+      "shelter_id": 1,
+      "key": "2ac7f2aabacb45dbe871b841da33b3cc"
+    },
+    {
+      "dev_eui": "70B3D57ED0052B02",
+      "shelter_id": 2,
+      "key": "ce268aa254f0481dd95f4f47d9cc8aef"
+    },
+    {
+      "dev_eui": "70B3D57ED0052B03",
+      "shelter_id": 3,
+      "key": "3ef1157a713aea49a58b9c923fd202c5"
+    }
+  ]
+}

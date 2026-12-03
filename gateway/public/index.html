@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gateway GW-01 — local console</title>
+  <!--
+    Local console of the edge gateway. It is served BY THE GATEWAY on the farm
+    LAN, so farm staff can still see alerts when the internet (and therefore
+    the cloud dashboard) is down. Polls /api/status every second.
+  -->
+  <style>
+    :root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color-scheme: light dark; }
+    body { margin: 0; padding: 16px; background: #f4f5f2; color: #191919; }
+    @media (prefers-color-scheme: dark) { body { background: #0b0b0b; color: #efefef; } .card { background: #191919 !important; border-color: #303030 !important; } }
+    h1 { font-size: 18px; margin: 0 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+    .card { background: #fff; border: 1px solid #e7e7e7; border-radius: 10px; padding: 12px 14px; }
+    h2 { font-size: 14px; margin: 0 0 8px; }
+    .big { font-size: 22px; font-weight: 700; }
+    .down { color: #dc3c3d; } .up { color: #087a1b; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    td, th { text-align: left; padding: 3px 4px; border-top: 1px solid rgba(128,128,128,.25); vertical-align: top; }
+    .cleared { opacity: .5; }
+    button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid #dc3c3d; background: transparent; color: #dc3c3d; cursor: pointer; }
+    .chips span { display: inline-block; margin: 2px; padding: 1px 7px; border-radius: 99px; font-size: 11px; border: 1px solid rgba(128,128,128,.4); }
+    .chips .stale { border-color: #6b7280; } .chips .missing { border-color: #dc3c3d; color: #dc3c3d; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>🛰️ Gateway GW-01 — local console <small id="now" style="font-weight:400"></small></h1>
+  <div class="grid">
+    <div class="card">
+      <h2>Cloud link</h2>
+      <div class="big" id="link">…</div>
+      <p>Buffered (store-and-forward): <b id="buf">–</b> messages</p>
+      <button id="toggle">Toggle internet</button>
+      <p id="stats" style="font-size:12px"></p>
+    </div>
+    <div class="card">
+      <h2>Local alerts (raised at the edge)</h2>
+      <table><thead><tr><th>Time</th><th>Severity</th><th>Message</th></tr></thead><tbody id="alerts"></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Shelter fans (local control)</h2>
+      <table><tbody id="fans"></tbody></table>
+      <h2 style="margin-top:12px">Cows not live</h2>
+      <div class="chips" id="cows"></div>
+    </div>
+    <div class="card">
+      <h2>Rejected at the edge</h2>
+      <table><tbody id="rejects"></tbody></table>
+    </div>
+  </div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const t = (iso) => (iso ? new Date(Date.parse(iso) + 7 * 3600e3).toISOString().slice(11, 16) : '');
+    async function refresh() {
+      const s = await (await fetch('/api/status')).json();
+      $('now').textContent = `sim time ${t(s.sim_now)}`;
+      $('link').innerHTML = s.cloud_connected ? '<span class="up">● ONLINE</span>' : `<span class="down">● OFFLINE${s.internet_up ? '' : ' (internet down)'}</span>`;
+      $('buf').textContent = s.buffered;
+      $('toggle').textContent = s.internet_up ? 'Simulate internet DOWN' : 'Restore internet';
+      const st = s.stats;
+      $('stats').textContent = `received ${st.rx} · ok ${st.ok} · rejected ${st.rejected_frames + st.rejected_values} · alerts ${st.alerts_raised} · downlinks ${st.downlinks} · sent directly ${st.sent_direct} · uploaded from buffer ${st.uploaded_from_buffer}`;
+      $('alerts').innerHTML = s.local_alerts.map((a) => `<tr class="${a.cleared_at ? 'cleared' : ''}"><td>${t(a.raised_at)}</td><td>${esc(a.severity)}</td><td>${esc(a.message)}${a.cleared_at ? ' (cleared ' + t(a.cleared_at) + ')' : ''}</td></tr>`).join('') || '<tr><td colspan="3">none</td></tr>';
+      $('fans').innerHTML = s.rules.shelters.map((f) => `<tr><td>Shelter ${f.shelter_id}</td><td><b>${f.fan_desired ? 'ON' : 'OFF'}</b></td><td>${f.mode}${f.override_until ? ' until ' + t(f.override_until) : ''}</td></tr>`).join('');
+      const notLive = s.rules.cows.filter((c) => c.status !== 'live');
+      $('cows').innerHTML = notLive.map((c) => `<span class="${c.status}">${esc(c.cow_id)} ${c.status} (${c.last_seen_min} min)</span>`).join('') || 'all cows reporting';
+      $('rejects').innerHTML = s.recent_rejects.map((r) => `<tr><td>${t(r.at)}</td><td>${esc(r.device_id)}</td><td>${esc(r.reason)}</td></tr>`).join('') || '<tr><td>none</td></tr>';
+    }
+    $('toggle').onclick = async () => { await fetch('/api/sim/internet', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }); refresh(); };
+    refresh(); setInterval(() => refresh().catch(() => {}), 1000);
+  </script>
+</body>
+</html>
