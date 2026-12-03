@@ -82,8 +82,8 @@ const shelterLabels = {};
 function initMap() {
   const c = state.config;
   map = L.map('map', { zoomControl: true });
-  // Background: a plain pasture colour by default (works offline, no text).
-  // Optional satellite imagery (no text labels either; needs internet).
+  // Background: satellite imagery of the real pasture by default (no text labels;
+  // needs internet). "Plain background" switches to a flat colour that works offline.
   const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 21, maxNativeZoom: 18, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
   });
@@ -91,14 +91,14 @@ function initMap() {
   const fence = L.polygon(c.geofence[0].polygon, { color: css('--ink'), weight: 2, dashArray: '8 6', fillColor: '#b9d89a', fillOpacity: 0.35 })
     .addTo(map).bindTooltip(c.geofence[0].name);
   const btn = L.DomUtil.create('button', 'btn small map-toggle', $('map').parentElement);
-  btn.textContent = 'Satellite';
-  btn.onclick = () => {
-    const toSatellite = !map.hasLayer(satellite);
+  const showBackground = (toSatellite) => {
     toSatellite ? satellite.addTo(map).bringToBack() : map.removeLayer(satellite);
     // White dashed fence is visible on dark imagery; dark dashed on the plain background.
     fence.setStyle(toSatellite ? { color: '#ffffff', weight: 3, fillOpacity: 0.05 } : { color: css('--ink'), weight: 2, fillOpacity: 0.35 });
     btn.textContent = toSatellite ? 'Plain background' : 'Satellite';
   };
+  btn.onclick = () => showBackground(!map.hasLayer(satellite));
+  showBackground(true); // the farm sits on real pasture, so start with the satellite view
   for (const s of c.shelters) {
     const poly = L.polygon(s.polygon, { color: '#7c5a2a', weight: 1, fillColor: '#d6b98c', fillOpacity: 0.7 }).addTo(map);
     poly.bindTooltip(s.name, { permanent: true, direction: 'top', className: 'shelter-label', offset: [0, -6] });
