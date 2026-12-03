@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "smart-cow-farm",
   "version": "1.0.0",
   "description": "Smart Cow Farm Monitoring and Tracking - end-to-end IoT simulation (sensor nodes -> gateway -> cloud -> dashboard)",
@@ -13,7 +13,7 @@
     "simulator": "node simulator/index.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
     "aedes": "^1.2.0",
