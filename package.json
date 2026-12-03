@@ -1,0 +1,28 @@
+﻿{
+  "name": "smart-cow-farm",
+  "version": "1.0.0",
+  "description": "Smart Cow Farm Monitoring and Tracking - end-to-end IoT simulation (sensor nodes -> gateway -> cloud -> dashboard)",
+  "private": true,
+  "main": "start.js",
+  "scripts": {
+    "start": "node start.js",
+    "demo": "node start.js --demo",
+    "test": "node --test",
+    "cloud": "node cloud/index.js",
+    "gateway": "node gateway/index.js",
+    "simulator": "node simulator/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "aedes": "^1.2.0",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "chart.js": "^4.6.2",
+    "express": "^5.3.0",
+    "leaflet": "^1.9.4",
+    "mqtt": "^5.17.0",
+    "ws": "^8.18.3"
+  }
+}

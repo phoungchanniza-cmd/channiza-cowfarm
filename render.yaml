@@ -1,0 +1,17 @@
+# Render "Blueprint": tells render.com how to build and start the website.
+# In Render: New -> Blueprint -> pick this GitHub repository -> Deploy.
+# The public link becomes https://<name>.onrender.com
+services:
+  - type: web
+    name: channiza-cowfarm
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /login.html
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Start the simulated farm at 08:00 so visitors see cows grazing.
+      - key: SIM_START_HOUR
+        value: "8"
