@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Cow Farm — Login</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🐄</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-wrap">
+    <form class="card login" id="loginForm">
+      <div class="brand">🐄 Smart Cow Farm</div>
+      <h2>Sign in</h2>
+      <label>Username <input name="username" autocomplete="username" required autofocus></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary" type="submit">Sign in</button>
+      <div class="error" id="err" role="alert"></div>
+      <div class="hint">Or choose a demo role:</div>
+      <div class="role-pick">
+        <button type="button" class="btn" data-user="owner"><b>👨‍🌾 Owner</b><small>everything, incl. fan override</small></button>
+        <button type="button" class="btn" data-user="worker"><b>🧑‍🔧 Worker</b><small>view + acknowledge alerts</small></button>
+        <button type="button" class="btn" data-user="vet"><b>🩺 Vet</b><small>read-only</small></button>
+      </div>
+    </form>
+  </div>
+  <script>
+    // Demo accounts (also listed in the README). Fine for a classroom demo;
+    // a real system would never put passwords in the page.
+    const DEMO = { owner: 'owner123', worker: 'worker123', vet: 'vet123' };
+
+    // Post the credentials; the server answers with an HttpOnly session cookie.
+    async function login(username, password) {
+      const r = await fetch('/api/login', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+      if (r.ok) location.href = '/';
+      else document.getElementById('err').textContent = (await r.json()).error || 'Login failed';
+    }
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      login(f.get('username'), f.get('password'));
+    });
+    document.querySelectorAll('[data-user]').forEach((b) =>
+      b.addEventListener('click', () => login(b.dataset.user, DEMO[b.dataset.user])));
+  </script>
+</body>
+</html>

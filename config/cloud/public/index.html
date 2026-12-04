@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Cow Farm — Dashboard</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🐄</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ================= Top bar ================= -->
+  <header class="topbar">
+    <div class="brand">🐄 <span id="farmName">Smart Cow Farm</span></div>
+    <div class="kpis">
+      <div class="kpi"><span class="label">Updated</span><span class="value" id="kpiUpdated">--:--</span><small id="kpiUpdatedSub">latest measured_at</small></div>
+      <div class="kpi"><span class="label">Cows</span><span class="value" id="kpiCows">–</span><small id="kpiCowsSub"></small></div>
+      <div class="kpi" id="kpiAlertsBox"><span class="label">Open alerts</span><span class="value" id="kpiAlerts">–</span><small id="kpiAlertsSub"></small></div>
+      <div class="kpi"><span class="label">Gateway internet</span><span class="value"><span class="pill" id="kpiGw">…</span></span><small id="kpiGwSub"></small></div>
+    </div>
+    <div class="user">
+      <span id="userName"></span>
+      <label class="hint">Role
+        <select class="role-select" id="roleSelect" title="Switch demo role">
+          <option value="owner">Owner</option>
+          <option value="worker">Worker</option>
+          <option value="vet">Vet</option>
+        </select>
+      </label>
+      <button class="btn small" id="notifBtn" title="Enable browser notifications and sound for critical alerts">🔔 Enable alerts</button>
+      <button class="btn small" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ================= Map ================= -->
+    <section class="card map-card">
+      <div id="map" aria-label="Farm map"></div>
+      <div class="legend" aria-label="Map legend">
+        <div><i class="live"></i>Live (&lt; 10 min)</div>
+        <div><i class="ageing"></i>Ageing (10–15 min)</div>
+        <div><i class="stale"></i>Stale (15–30 min)</div>
+        <div><i class="alarm"></i>Outside fence / missing</div>
+        <div><i class="fence"></i>Fence (permitted area)</div>
+        <div><i class="backfill"></i>Back-filled point (trail)</div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <!-- ================= Cow detail ================= -->
+      <section class="card cow-panel" id="cowPanel" hidden>
+        <div class="panel-head">
+          <h2 id="cowTitle">COW</h2><span class="pill" id="cowStatus"></span><span class="grow"></span>
+          <button class="icon-btn" id="cowClose" aria-label="Close">✕</button>
+        </div>
+        <dl class="facts" id="cowFacts"></dl>
+        <h3>Activity — last 7 days (hours per day)</h3>
+        <div class="chart-box"><canvas id="activityChart" aria-label="Daily walking and lying hours"></canvas></div>
+        <h3>Movement history</h3>
+        <div class="row">
+          <select id="trailDay" aria-label="Day"></select>
+          <button class="btn primary small" id="playBtn">▶ Play movement history</button>
+          <button class="btn small" id="clearTrailBtn">Clear</button>
+        </div>
+        <p class="hint" id="trailInfo"></p>
+      </section>
+
+      <!-- ================= Alerts ================= -->
+      <section class="card">
+        <div class="panel-head">
+          <h2>Alerts</h2><span class="grow"></span>
+          <label class="hint"><input type="checkbox" id="showAcked"> show acknowledged</label>
+        </div>
+        <ul class="alert-list" id="alertList"></ul>
+      </section>
+
+      <!-- ================= Shelters ================= -->
+      <section class="card">
+        <div class="panel-head"><h2>Shelters</h2><span class="hint" id="shelterHint"></span></div>
+        <div class="shelter-grid" id="shelterCards"></div>
+        <div class="tabs" id="shelterTabs" role="tablist"></div>
+        <h4>Temperature (°C)</h4>
+        <div class="chart-box mini"><canvas id="chTemp"></canvas></div>
+        <h4>THI — dashed lines: 72 fan ON, 70 fan OFF</h4>
+        <div class="chart-box mini"><canvas id="chThi"></canvas></div>
+        <h4>NH₃ (ppm) — dashed line: 25 ppm alert</h4>
+        <div class="chart-box mini"><canvas id="chNh3"></canvas></div>
+        <p class="hint">Last 24 h by measured_at. Lines break where readings are missing for more than two intervals.
+          <span class="tag backfill">● back-filled</span> points arrived late from the gateway buffer.</p>
+      </section>
+
+      <!-- ================= Gateway ================= -->
+      <section class="card">
+        <div class="panel-head"><h2>Gateway GW-01 (edge)</h2><span class="pill" id="gwPill"></span></div>
+        <dl class="gw-grid" id="gwFacts"></dl>
+        <button class="btn danger" id="internetBtn" hidden>Simulate internet DOWN</button>
+        <h4>Recently rejected at the edge</h4>
+        <ul class="reject-list mono small" id="rejectList"></ul>
+      </section>
+    </aside>
+  </main>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/vendor/chartjs/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
